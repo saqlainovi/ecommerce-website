@@ -1,0 +1,6 @@
+{
+  "name": "Desh-Bidesh Store",
+  "description": "A premium tech & gadget e-commerce web application inspired by Star Tech, featuring product CRUD, admin page, bKash/Card payment gateways, customer review system, order stepper tracking, wishlist, multi-language (EN/BN) toggle, GPS address detection, and intelligent live chat support.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

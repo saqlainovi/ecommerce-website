@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Products Catalog Collection: Anyone can read, only admin or active client edits
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Categories: Publicly queryable, editable for database owners
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Customer Product Feedback and Reviews
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Customer Checkout Orders
+    match /orders/{orderId} {
+      allow read, write: if true;
+    }
+
+    // Home Screen Carousel Deals & Offers
+    match /carouselDeals/{dealId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

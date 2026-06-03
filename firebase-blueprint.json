@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "product": {
+      "title": "Product",
+      "description": "A high-tech catalog gadget",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "description": { "type": "string" },
+        "descriptionBn": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "stock": { "type": "number" },
+        "available": { "type": "boolean" },
+        "features": { "type": "array" },
+        "featuresBn": { "type": "array" },
+        "badge": { "type": "string" },
+        "badgeBn": { "type": "string" }
+      },
+      "required": ["id", "title", "price", "category", "stock"]
+    },
+    "category": {
+      "title": "Category",
+      "description": "Product category grouping details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "icon": { "type": "string" }
+      },
+      "required": ["id", "name", "nameBn"]
+    },
+    "review": {
+      "title": "Review",
+      "description": "A customer review left on a product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "image": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "userName", "rating", "comment"]
+    },
+    "order": {
+      "title": "Order",
+      "description": "Customer purchase order checkout data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "items": { "type": "array" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "shipped", "out_for_delivery", "delivered"] },
+        "statusHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerName", "customerPhone", "deliveryAddress", "totalAmount", "status", "createdAt"]
+    },
+    "carouselDeal": {
+      "title": "CarouselDeal",
+      "description": "Dynamic slide banner deal managed by admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "en": { "type": "string" },
+        "bn": { "type": "string" },
+        "code": { "type": "string" }
+      },
+      "required": ["id", "en", "bn", "code"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "product",
+      "description": "All available gadgets and store inventory documents"
+    },
+    "/categories/{categoryId}": {
+      "schema": "category",
+      "description": "Product collection classification labels"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "review",
+      "description": "Public customer feedback and product star reviews"
+    },
+    "/orders/{orderId}": {
+      "schema": "order",
+      "description": "Checkout purchase queue lists"
+    },
+    "/carouselDeals/{dealId}": {
+      "schema": "carouselDeal",
+      "description": "Offers and home slides active lists"
+    }
+  }
+}
